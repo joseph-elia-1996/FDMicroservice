@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -48,14 +49,21 @@ public class FraudController {
     	)
     @PostMapping("/check")
     public FraudCheckResponse check(@RequestBody FraudCheckRequest req) {
-        // load last fraud check or create one
-    	FraudCheck fc = fraudRepository.findAll().stream().findFirst()
-    	        .orElseGet(() -> fraudRepository.save(
+    	// load last fraud check
+    	Optional<FraudCheck> fraudOpt = fraudRepository.findAll().stream().findFirst();
+
+    	FraudCheck fc;
+    	if (fraudOpt.isEmpty()) {
+    		// create new one if empty
+    	    fc = fraudRepository.save(
     	            FraudCheck.builder()
-    	                .fraudLimit(new BigDecimal("10000"))
-    	                .timeInterval(Duration.ofHours(1))
-    	                .build()
-    	        ));
+    	                    .fraudLimit(new BigDecimal("10000"))
+    	                    .timeInterval(Duration.ofHours(1))
+    	                    .build()
+    	    );
+    	} else {
+    	    fc = fraudOpt.get();
+    	}
 
         // check amount
         if (req.getTransactionAmount().compareTo(fc.getFraudLimit()) > 0) {

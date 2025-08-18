@@ -1,11 +1,12 @@
 # README #
 
-# CMS Microservice
+# Fraud Detection Microservice
 
 ## Overview
-CMS Microservice is a Spring Boot 3 application built as a WAR project. 
+FD Microservice is a Spring Boot 3 application built as a WAR project. 
 It uses PostgreSQL for persistence and Hibernate for ORM.
-The microservice provides APIs for managing accounts, cards, and transactions. 
+The microservice provides API for **performing fraud checks transactions**. 
+It is integrated with CMS Microservice using **Spring Cloud OpenFeign** for declarative REST clients.
 Unit tests validate the core functionality, and Swagger is used for API documentation.
 
 ---
@@ -15,19 +16,18 @@ Unit tests validate the core functionality, and Swagger is used for API document
 - Maven 3+
 - PostgreSQL
 - Docker (for deployment)
-- Git installed (for version control)
+- Git (for version control)
 
 ---
 
 ## Step 1: Clone the Repository
 go to git bash
-git clone https://github.com/joseph-elia-1996/CMSMicroservice.git
-cd CMSMicroservice
+git clone https://github.com/joseph-elia-1996/FDMicroservice.git
+cd FDMicroservice
 
 
-## Step 2: Configure database 
-1 - create database and schema using the script in the path (cmsmicroservice\src\main\resources)
-2 - update database configuration in application.properties (same path)
+## Step 2: Configure database
+update database configuration in application.properties ((fdmicroservice\src\main\resources)
 
 ## Step 3: Build the Application
 mvn clean install
@@ -36,7 +36,7 @@ mvn clean install
 mvn spring-boot:run
 
 ## Step 5: Access Swagger API Documentation
-http://localhost:8080/CMSMicroservice/swagger-ui/index.html
+http://localhost:8081/FDMicroservice/swagger-ui/index.html
 
 ## Step 6: Run Unit Tests
 mvn test
